@@ -424,7 +424,7 @@ const Appointments = () => {
                   <div className="border-t border-white/20 pt-3 mt-4">
                     <div className="flex justify-between text-sm sm:text-base">
                       <span>Emergency Care</span>
-                      <span className="font-semibold text-red-300">24/7 Available</span>
+                      <span className="font-semibold text-white">24/7 Available</span>
                     </div>
                   </div>
                 </div>
