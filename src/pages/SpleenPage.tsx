@@ -56,7 +56,7 @@ const SpleenPage = () => {
             transition={{ duration: 0.8 }}
           >
             <img
-              src="https://res.cloudinary.com/djnyc9yqk/image/upload/v1755509091/da8c0e98-444e-4a83-82b6-4353982dc519_esmjut.jpg"
+              src="https://res.cloudinary.com/djnyc9yqk/image/upload/v1755586783/spleen_anatomy_mnxpij.jpg"
               alt="Spleen Treatment"
               className="rounded-2xl shadow-lg"
             />

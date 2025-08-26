@@ -193,7 +193,7 @@ const Appointments = () => {
                             onChange={handleInputChange}
                             required
                             className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
-                            placeholder="+1 (555) 123-4567"
+                            placeholder="+91 80085 02244"
                           />
                         </div>
                       </div>
@@ -385,7 +385,7 @@ const Appointments = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-900 text-sm sm:text-base">Emergency Hotline</p>
-                      <p className="text-red-600 font-bold text-sm sm:text-base">+1 (555) 0123</p>
+                      <p className="text-red-600 font-bold text-sm sm:text-base">+91 80085 02244</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
@@ -394,7 +394,7 @@ const Appointments = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-900 text-sm sm:text-base">General Inquiries</p>
-                      <p className="text-blue-600 font-bold text-sm sm:text-base">+1 (555) 0124</p>
+                      <p className="text-blue-600 font-bold text-sm sm:text-base">+91 80085 02244</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
@@ -411,15 +411,11 @@ const Appointments = () => {
 
               {/* Hospital Hours */}
               <div className="bg-gradient-to-br from-blue-600 via-teal-500 to-green-500 rounded-3xl shadow-xl p-6 sm:p-8 text-white">
-                <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Hospital Hours</h3>
+                <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Consultation Hours</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between text-sm sm:text-base">
-                    <span>Monday - Friday</span>
-                    <span className="font-semibold">9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between text-sm sm:text-base">
-                    <span>Saturday</span>
-                    <span className="font-semibold">9:00 AM - 2:00 PM</span>
+                    <span>Monday - Saturday</span>
+                    <span className="font-semibold">9:00 pm - 10:00 PM</span>
                   </div>
                   <div className="flex justify-between text-sm sm:text-base">
                     <span>Sunday</span>

@@ -165,6 +165,7 @@ const About = () => {
           <div className="section-divider max-w-7xl mx-auto"></div>
 
           {/* Doctor Profiles */}
+          {/*
           <section className="py-24 bg-white">
             <div className="max-w-7xl mx-auto px-6">
               <motion.div
@@ -218,6 +219,7 @@ const About = () => {
               </div>
             </div>
           </section>
+          */}
 
           <div className="section-divider max-w-7xl mx-auto"></div>
 

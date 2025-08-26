@@ -100,8 +100,8 @@ const Contact = () => {
                   <div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Phone Numbers</h3>
                     <div className="space-y-2 text-slate-700">
-                      <p><strong className="text-red-600">Emergency:</strong> +91 63092 42320</p>
-                      <p><strong className="text-blue-600">Appointments:</strong> +91 63092 42320</p>
+                      <p><strong className="text-red-600">Emergency:</strong> +91 80085 02244</p>
+                      <p><strong className="text-blue-600">Appointments:</strong> +91 80085 02244</p>
                       
                     </div>
                   </div>
@@ -132,10 +132,9 @@ const Contact = () => {
                     <Clock className="text-white" size={24} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">Hospital Hours</h3>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Consultation Hours</h3>
                     <div className="space-y-2 text-slate-700">
-                      <p><strong>Mon-Fri:</strong> 9:00 AM - 5:00 PM</p>
-                      <p><strong>Saturday:</strong> 9:00 AM - 2:00 PM</p>
+                      <p><strong>Mon-Sat:</strong> 9:00 pm - 10:00 PM</p>
                       <p><strong>Sunday:</strong> Closed</p>
                       <p className="text-red-600 font-semibold">Emergency Care: 24/7</p>
                     </div>
@@ -188,7 +187,7 @@ const Contact = () => {
                         onChange={handleInputChange}
                         required
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
-                        placeholder="+91 63092 42320"
+                        placeholder="+91 80085 02244"
                       />
                     </div>
 
@@ -295,7 +294,7 @@ const Contact = () => {
                 className="bg-white text-red-600 hover:bg-red-50 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center"
               >
                 <Phone className="mr-2" size={20} />
-                Call Emergency: +91 63092 42320
+                Call Emergency: +91 80085 02244
               </a>
               <button className="border-2 border-white text-white hover:bg-white hover:text-red-600 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300">
                 Emergency Services Info

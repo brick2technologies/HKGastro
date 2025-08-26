@@ -6,6 +6,34 @@ import {
   ChevronRight, Star, ArrowRight
 } from 'lucide-react';
 
+
+import { useEffect, useState } from "react";
+
+const Counter = ({ target, duration }: { target: number; duration?: number }) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const end = target;
+    const totalDuration = duration || 2000; // default 2 seconds
+    const incrementTime = 20; // update every 20ms
+    const step = (end / totalDuration) * incrementTime;
+
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) {
+        start = end;
+        clearInterval(timer);
+      }
+      setCount(Math.floor(start));
+    }, incrementTime);
+
+    return () => clearInterval(timer);
+  }, [target, duration]);
+
+  return <span>{count.toLocaleString()}</span>;
+};
+
 const Home = () => {
   const specialties = [
     {
@@ -82,57 +110,57 @@ const Home = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-emerald-700 text-white overflow-hidden min-h-screen">
-  <div className="absolute inset-0 bg-black opacity-20"></div>
+        <div className="absolute inset-0 bg-black opacity-20"></div>
 
-  <div className="relative max-w-7xl mx-auto px-4 flex items-center min-h-screen">
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+        <div className="relative max-w-7xl mx-auto px-4 flex items-center min-h-screen">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
 
-      {/* Left content */}
-      <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8 }}
-        className="flex flex-col justify-center text-center lg:text-left"
-      >
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-          Advanced
-          <span className="text-emerald-300"> Gastrology Care</span>
-          <br />with Compassion
-        </h1>
-        <p className="text-lg sm:text-xl mb-8 text-blue-100 max-w-2xl mx-auto lg:mx-0">
-          Comprehensive gastrointestinal surgery and treatment with cutting-edge
-          technology and personalized care for every patient.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <Link
-            to="/appointments"
-            className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center"
-          >
-            Book Appointment
-            <ArrowRight className="ml-2" size={20} />
-          </Link>
-          <Link
-            to="/services"
-            className="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 text-center"
-          >
-            Our Services
-          </Link>
+            {/* Left content */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="flex flex-col justify-center text-center lg:text-left"
+            >
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                Advanced
+                <span className="text-emerald-300"> Gastroentrology Care</span>
+                <br />with Compassion
+              </h1>
+              <p className="text-lg sm:text-xl mb-8 text-blue-100 max-w-2xl mx-auto lg:mx-0">
+                Comprehensive gastrointestinal surgery and treatment with cutting-edge
+                technology and personalized care for every patient.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Link
+                  to="/appointments"
+                  className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center"
+                >
+                  Book Appointment
+                  <ArrowRight className="ml-2" size={20} />
+                </Link>
+                <Link
+                  to="/services"
+                  className="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 text-center"
+                >
+                  Our Services
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Right DigestiveViewer */}
+            <motion.div
+              className="relative w-full h-[300px] sm:h-[450px] md:h-[550px] lg:h-[650px] xl:h-[700px] pt-6 sm:pt-10"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <DigestiveViewer />
+            </motion.div>
+
+          </div>
         </div>
-      </motion.div>
-
-      {/* Right DigestiveViewer */}
-      <motion.div
-        className="relative w-full h-[300px] sm:h-[450px] md:h-[550px] lg:h-[650px] xl:h-[700px] pt-6 sm:pt-10"
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <DigestiveViewer />
-      </motion.div>
-
-    </div>
-  </div>
-</section>
+      </section>
 
 
 
@@ -203,13 +231,13 @@ const Home = () => {
                   alt="Dr. Prasad Reddy"
                   className="w-32 h-32 rounded-full mx-auto mb-6 object-cover border-4 border-white"
                 />
-                <h3 className="text-2xl font-bold text-center mb-2">Dr. Prasad Reddy</h3>
-                <p className="text-center text-blue-100 mb-4">Chief Gastroenterologist & Surgeon</p>
+                <h3 className="text-2xl font-bold text-center mb-2">Dr.B. Sreekanth Reddy</h3>
+                <p className="text-center text-blue-100 mb-4">Surgical Gastroenterologist & GI Oncologist</p>
                 <div className="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
                   <ul className="text-sm space-y-1">
-                    <li>• MS, MCh in Surgical Gastroenterology - Osmania Medical College</li>
-                    <li>• 18+ years of surgical expertise</li>
-                    <li>• 6000+ successful laparoscopic & robotic procedures</li>
+                    <li>• DNB, DrNB (Surgical Gastroenterology), FMAS, FIAGES</li>
+                    <li>• 10+ years of surgical expertise</li>
+                    <li>• 6000+ successful laparoscopic procedures</li>
                     <li>• Member of Indian Association of Surgical Gastroenterology (IASG)</li>
                   </ul>
                 </div>
@@ -224,7 +252,7 @@ const Home = () => {
             >
               <h2 className="text-4xl font-bold text-slate-900 mb-6">Meet Our Expert</h2>
               <p className="text-lg text-slate-600 mb-6">
-                Dr. Prasad Reddy leads our team with extensive experience in advanced laparoscopic and robotic surgery.
+                Dr. B. Sreekanth Reddy leads our team with extensive experience in advanced laparoscopic and robotic surgery.
                 He specializes in complex gastroenterological procedures with a focus on minimally invasive techniques
                 for faster recovery and better outcomes.
               </p>
@@ -242,18 +270,73 @@ const Home = () => {
                   <span className="text-slate-700">Published Research in National & International Journals</span>
                 </div>
               </div>
-              <Link
-                to="/about"
-                className="inline-flex items-center mt-8 text-blue-600 hover:text-blue-700 font-semibold"
-              >
-                Learn More About Our Team
-                <ArrowRight className="ml-2" size={16} />
-              </Link>
+              {/* 
+<Link
+  to="/about"
+  className="inline-flex items-center mt-8 text-blue-600 hover:text-blue-700 font-semibold"
+>
+  Learn More About Our Team
+  <ArrowRight className="ml-2" size={16} />
+</Link>
+*/}
+
             </motion.div>
           </div>
         </div>
       </section>
 
+      <section className="bg-gray-50 py-16">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-bold text-gray-800 mb-12">
+            Our Achievements
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            {/* Patients Served */}
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="p-6 bg-white shadow-md rounded-2xl"
+            >
+              <h3 className="text-4xl font-extrabold text-emerald-500">
+                <Counter target={1500} />+
+              </h3>
+              <p className="mt-2 text-gray-600">Patients Served</p>
+            </motion.div>
+
+            {/* Years of Experience */}
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="p-6 bg-white shadow-md rounded-2xl"
+            >
+              <h3 className="text-4xl font-extrabold text-emerald-500">
+                <Counter target={10} />+
+              </h3>
+              <p className="mt-2 text-gray-600">Years Experience</p>
+            </motion.div>
+
+            {/* Treatments */}
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="p-6 bg-white shadow-md rounded-2xl"
+            >
+              <h3 className="text-4xl font-extrabold text-emerald-500">
+                <Counter target={500} />+
+              </h3>
+              <p className="mt-2 text-gray-600">Successful Treatments</p>
+            </motion.div>
+
+            {/* Awards */}
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="p-6 bg-white shadow-md rounded-2xl"
+            >
+              <h3 className="text-4xl font-extrabold text-emerald-500">
+                <Counter target={25} />+
+              </h3>
+              <p className="mt-2 text-gray-600">Awards & Recognitions</p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       {/* Testimonials Section */}
       <section className="py-20 bg-white">

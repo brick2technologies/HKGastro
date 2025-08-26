@@ -21,8 +21,9 @@ const Services = () => {
 
   const serviceCategories = [
     {
-      title: 'Gallbladder & Bile Duct',
-      image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755345977/13-01_lagbit.png',
+      title: 'gallbladder',
+      slug: 'gallbladder', // 👈 unique URL path
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755345977/13-01_lagbit.png',
       color: colors.brand.blue.DEFAULT,
       services: [
         'Gallbladder Stones Treatment',
@@ -30,14 +31,15 @@ const Services = () => {
         'Laparoscopic Cholecystectomy',
         'Radical Cholecystectomy',
         'CBD Exploration',
-        'Whipple\'s Procedure',
+        "Whipple's Procedure",
         'Choledochal Cyst Excision',
-        'Hepaticojejunostomy'
-      ]
+        'Hepaticojejunostomy',
+      ],
     },
     {
       title: 'Liver',
-       image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346249/4-01_xpb7hq.png',
+      slug: 'liver',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346249/4-01_xpb7hq.png',
       color: colors.brand.yellow,
       services: [
         'Hydatid Cyst Treatment',
@@ -47,27 +49,29 @@ const Services = () => {
         'Liver Biopsy',
         'Hepatitis Management',
         'Cirrhosis Treatment',
-        'Liver Transplant Consultation'
-      ]
+        'Liver Transplant Consultation',
+      ],
     },
     {
       title: 'Pancreas',
-       image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346179/14-01_f9fmco.png',
+      slug: 'pancreas',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346179/14-01_f9fmco.png',
       color: colors.brand.teal,
       services: [
         'Acute Pancreatitis Treatment',
         'Necrosectomy',
         'Chronic Pancreatitis Management',
-        'Frey\'s LPJ Procedure',
-        'Whipple\'s Procedure',
+        "Frey's LPJ Procedure",
+        "Whipple's Procedure",
         'Distal Pancreatico Splenectomy',
         'Pancreatic Cyst Treatment',
-        'Pancreatic Cancer Surgery'
-      ]
+        'Pancreatic Cancer Surgery',
+      ],
     },
     {
       title: 'Spleen',
-       image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346218/7-01_vjxoae.png',
+      slug: 'spleen',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346218/7-01_vjxoae.png',
       color: colors.brand.blue.dark,
       services: [
         'Splenic Trauma Surgery',
@@ -77,12 +81,13 @@ const Services = () => {
         'Splenic Artery Aneurysm',
         'Hypersplenism Treatment',
         'Emergency Spleen Surgery',
-        'Minimally Invasive Procedures'
-      ]
+        'Minimally Invasive Procedures',
+      ],
     },
     {
       title: 'Esophagus',
-       image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346214/10-01_esn2qr.png',
+      slug: 'esophagus',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346214/10-01_esn2qr.png',
       color: colors.brand.green,
       services: [
         'GERD Treatment',
@@ -92,12 +97,13 @@ const Services = () => {
         'Colon Pull-up Surgery',
         'Esophageal Cancer Treatment',
         'Achalasia Treatment',
-        'Barrett\'s Esophagus Management'
-      ]
+        "Barrett's Esophagus Management",
+      ],
     },
     {
       title: 'Stomach',
-       image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346174/15-01_mqoqvv.png',
+      slug: 'stomach',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346174/15-01_mqoqvv.png',
       color: colors.brand.teal,
       services: [
         'Acid Peptic Disease Treatment',
@@ -107,12 +113,13 @@ const Services = () => {
         'Corrosive Stricture Surgery',
         'Gastric Cancer Surgery',
         'Peptic Ulcer Surgery',
-        'Gastric Bypass Surgery'
-      ]
+        'Gastric Bypass Surgery',
+      ],
     },
     {
       title: 'Colon & Rectum',
-     image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346188/11-01_ptontc.png',
+      slug: 'colon',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346188/11-01_ptontc.png',
       color: colors.brand.blue.DEFAULT,
       services: [
         'IBD Management',
@@ -122,12 +129,13 @@ const Services = () => {
         'Rectal Cancer Surgery',
         'Segmental Colectomy',
         'Colostomy Procedures',
-        'Colorectal Cancer Treatment'
-      ]
+        'Colorectal Cancer Treatment',
+      ],
     },
     {
       title: 'Hernia',
-       image:'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346263/1-01_hvxdqm.png',
+      slug: 'hernia',
+      image: 'https://res.cloudinary.com/djnyc9yqk/image/upload/v1755346263/1-01_hvxdqm.png',
       color: colors.brand.gray,
       services: [
         'Inguinal Hernia Repair',
@@ -137,9 +145,9 @@ const Services = () => {
         'Open & Laparoscopic Repair',
         'Diaphragmatic Hernia Surgery',
         'Ventral Hernia Repair',
-        'Complex Hernia Surgery'
-      ]
-    }
+        'Complex Hernia Surgery',
+      ],
+    },
   ];
 
   return (
@@ -164,7 +172,7 @@ const Services = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-16 bg-[${colors.white}]">
+      <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             className="text-center mb-12"
@@ -176,7 +184,7 @@ const Services = () => {
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#43B649] mb-3">
               Specialized Treatment Areas
             </h2>
-            <p className="text-lg text-[${colors.gray}] max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Expert care for all gastroenterological conditions with advanced
               techniques
             </p>
@@ -186,7 +194,7 @@ const Services = () => {
             {serviceCategories.map((category, index) => (
               <motion.div
                 key={category.title}
-                className="bg-brand-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-brand-gray/20"
+                className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-200"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -207,7 +215,7 @@ const Services = () => {
                     {category.services.map((service, serviceIndex) => (
                       <li
                         key={serviceIndex}
-                        className="flex items-center gap-2 text-brand-gray text-sm"
+                        className="flex items-center gap-2 text-gray-600 text-sm"
                       >
                         <span className="w-1.5 h-1.5 bg-brand-green rounded-full"></span>
                         {service}
@@ -217,14 +225,19 @@ const Services = () => {
                   <div className="flex gap-3">
                     <Link
                       to="/appointments"
-                      className="inline-flex items-center px-4 py-2 bg-brand-green text-brand-white text-sm font-medium rounded-lg hover:bg-brand-teal/90 transition-colors duration-200"
+                      className="inline-flex items-center px-4 py-2 bg-brand-green text-white text-sm font-medium rounded-lg hover:bg-brand-teal/90 transition-colors duration-200"
                     >
                       Book Appointment
                       <ArrowRight className="ml-2" size={16} />
                     </Link>
-                    <button className="px-4 py-2 border border-brand-gray text-[${colors.gray}] text-sm font-medium rounded-lg hover:bg-brand-gray/10 transition-colors duration-200">
+
+                    {/* 👇 Changed button → Link to dynamic page */}
+                    <Link
+                      to={`/specialties/${category.slug}`}
+                      className="px-4 py-2 border border-gray-300 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors duration-200"
+                    >
                       Learn More
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </motion.div>
@@ -232,6 +245,7 @@ const Services = () => {
           </div>
         </div>
       </section>
+
 
       {/* Why Choose Us */}
       <section className="py-20 bg-brand-white">

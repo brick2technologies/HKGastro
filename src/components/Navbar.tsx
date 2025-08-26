@@ -36,7 +36,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-1">
               <Phone size={18} />
-              <span>Emergency: +91 63092 42320</span>
+              <span>Emergency: +91 80085 02244</span>
             </div>
             <div className="flex items-center space-x-1">
               <Clock size={18} />
@@ -75,8 +75,8 @@ const Navbar = () => {
                   key={item.name}
                   to={item.path}
                   className={`font-medium transition-colors duration-200 relative ${location.pathname === item.path
-                      ? "text-brand-green"
-                      : "text-slate-700 hover:text-brand-green"
+                    ? "text-brand-green"
+                    : "text-slate-700 hover:text-brand-green"
                     }`}
                 >
                   {item.name}
@@ -91,22 +91,19 @@ const Navbar = () => {
               <Link
                 to="/appointments"
                 className="relative inline-block px-6 py-3 font-semibold text-white rounded-full overflow-hidden
-             bg-gradient-to-r from-[#43B649] via-[#FFD24C] to-[#00B9B0] bg-[length:300%_300%] animate-gradient
-             shadow-[0_0_20px_rgba(255,210,76,0.7)] group"
+             bg-gradient-to-r from-[#1a1a1a] via-[#2e2e2e] to-[#0d0d0d] 
+             shadow-[0_0_15px_rgba(0,0,0,0.6)] group border border-gray-700"
               >
-                {/* Rotating border */}
-                <span className="absolute inset-0 rounded-full p-[2px] bg-gradient-to-r from-[#43B649] via-[#FFD24C] to-[#00B9B0]
-                   opacity-0 group-hover:opacity-100 animate-rotate-border transition-opacity duration-300">
+                {/* Subtle metallic shine overlay */}
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
+                   -translate-x-full animate-shine"></span>
 
+                {/* Button text with chrome/metallic gradient */}
+                <span className="relative z-10 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-100 bg-clip-text text-transparent">
+                  Book Appointment
                 </span>
-
-                {/* Button text */}
-                <span className="relative z-10">Book Appointment</span>
-
-                {/* Sparkle shine effect */}
-                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent
-                   animate-shine"></span>
               </Link>
+
 
 
 
@@ -137,8 +134,8 @@ const Navbar = () => {
                 key={item.name}
                 to={item.path}
                 className={`block py-3 font-medium transition-colors ${location.pathname === item.path
-                    ? "text-brand-blue"
-                    : "text-slate-700 hover:text-brand-blue"
+                  ? "text-brand-blue"
+                  : "text-slate-700 hover:text-brand-blue"
                   }`}
                 onClick={() => setIsOpen(false)}
               >

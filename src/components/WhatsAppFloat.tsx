@@ -14,11 +14,12 @@ const WhatsAppIcon = () => (
 
 const WhatsAppFloat = () => {
   const handleWhatsAppClick = () => {
-    const phoneNumber = '1234567890'; // Replace with actual WhatsApp number
-    const message = 'Hello! I would like to inquire about your gastrology services.';
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
-  };
+  const phoneNumber = '918008502244'; // Correct format: country code + number, no spaces
+  const message = 'Hello! I would like to inquire about your gastroentrology services.';
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+};
+
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
